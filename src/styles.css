@@ -411,3 +411,8 @@ button:active { transform: scale(.975); }
   .hero-art, .hero-sun { animation: none !important; }
   button:active { transform: none; }
 }
+
+.demo-notice { display:flex;align-items:center;gap:10px;padding:10px 13px;margin:0 0 17px;border:1px solid #e3e9db;border-radius:9px;background:rgba(255,255,255,.72);color:#687468;font-size:10px;line-height:1.45 }
+.demo-notice span { flex:none;color:#52745a;font-size:8px;font-weight:800;letter-spacing:1px }
+.demo-notice b { font-weight:500 }
+@media (max-width:640px) { .demo-notice { align-items:flex-start;flex-direction:column;gap:4px } }
