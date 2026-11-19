@@ -2,29 +2,29 @@
 
 # CampusPulse
 
-### Campus life, in sync.
+### VIT Chennai campus life, in sync.
 
-A calm, all-in-one campus dashboard for classes, events, community, and the little things you want to get done.
+A calm campus-life dashboard concept for VIT Chennai: classes, events, community, and the little things students want to get done.
 
 [**Open the live demo →**](https://d3qbzkh3pr4zj4.cloudfront.net)
 
 </div>
 
-> CampusPulse is a front-end MVP with illustrative university data. Its interactions run in the browser and reset when the page reloads. It is a product prototype, not a live student information system.
+> **Independent student project, not affiliated with or endorsed by VIT Chennai.** This is a front-end MVP using illustrative schedules, events, groups, and campus map placements. Interactions run in the browser and reset when the page reloads. It is not an official VIT service or student information system.
 
 ## What you can do
 
 - **Get your bearings:** See today’s snapshot, activity trend, and personal task list.
-- **Manage your classes:** Switch between a daily and weekly schedule, scan four sample courses, and view semester progress.
-- **Find campus events:** Search and filter eight sample events, then RSVP or change your RSVP.
+- **Manage your classes:** Switch between a daily and weekly illustrative schedule, scan four sample courses, and view sample progress.
+- **Find campus events:** Search and filter eight fictional demo activities, then RSVP or change your RSVP.
 - **Meet your community:** Browse student groups, join or leave a group, share a post, and applaud posts on the community board.
-- **Explore campus:** Select locations on an illustrated campus guide to see details and sample hours.
+- **Explore VIT Chennai landmarks:** Select Central Library, Academic Blocks, Administrative Block, and Mahatma Gandhi Auditorium on a stylized, non-scale campus illustration. Directions and opening hours are not provided.
 - **Get help:** Open quick answers in the support FAQ.
 - **Use it anywhere:** Responsive desktop and mobile layouts, keyboard focus states, and reduced-motion and reduced-transparency preferences.
 
 ## Product preview
 
-CampusPulse brings common campus routines into one place without asking students to enter real personal or academic information. The sample schedule, campus locations, event details, groups, and community posts are illustrative.
+CampusPulse brings common campus routines into one VIT Chennai-inspired concept without asking students to enter real personal or academic information. Building names are based on the [official VIT Chennai campus information](https://chennai.vit.ac.in/about/infrastructure/); positions on the illustration, schedules, event details, groups, and posts are sample content and are not official.
 
 **Demo:** [d3qbzkh3pr4zj4.cloudfront.net](https://d3qbzkh3pr4zj4.cloudfront.net)
 
@@ -93,7 +93,7 @@ The selected Region is set in `scripts/deploy-aws.sh`. CloudFront is a global se
 ## Privacy and security
 
 - No AWS credentials, access keys, `.env` files, or local account settings belong in this repository.
-- The public demo contains sample content only. Do not add real student schedules, contact details, or records.
+- The public demo contains sample content only. CampusPulse is independent and is not affiliated with VIT Chennai. Do not add real student schedules, contact details, or records.
 - S3 stays private behind CloudFront Origin Access Control.
 - The app has no backend, user authentication, or persistent storage in this MVP.
 
