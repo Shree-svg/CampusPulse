@@ -15,6 +15,7 @@ A calm campus-life dashboard concept for VIT Chennai: classes, events, community
 ## What you can do
 
 - **Get your bearings:** See today’s snapshot, activity trend, and personal task list.
+- **Update your profile:** Open the student profile from the sidebar or top avatar and edit the sample display name, programme, and year. Changes last only for the current page session.
 - **Manage your classes:** Switch between a daily and weekly illustrative schedule, scan four sample courses, and view sample progress.
 - **Find campus events:** Search and filter eight fictional demo activities, then RSVP or change your RSVP.
 - **Meet your community:** Browse student groups, join or leave a group, share a post, and applaud posts on the community board.
