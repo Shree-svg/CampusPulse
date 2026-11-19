@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+.env*
+.DS_Store
+
+# Local assistant and AWS account configuration
+AGENTS.md
+.cursor/
+.aws/
+docs/submission.md
