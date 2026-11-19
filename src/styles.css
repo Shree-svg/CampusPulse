@@ -416,3 +416,20 @@ button:active { transform: scale(.975); }
 .demo-notice span { flex:none;color:#52745a;font-size:8px;font-weight:800;letter-spacing:1px }
 .demo-notice b { font-weight:500 }
 @media (max-width:640px) { .demo-notice { align-items:flex-start;flex-direction:column;gap:4px } }
+
+.sidebar { overflow-y:auto;overscroll-behavior:contain; }
+.sidebar-bottom { flex-shrink:0;padding-bottom:max(0px,env(safe-area-inset-bottom)); }
+.profile-row { min-height:48px;border-radius:8px; }
+.profile-launch { border:0;padding:0;cursor:pointer; }
+.profile-launch:focus-visible,.profile-row:focus-visible { outline:3px solid #83a787;outline-offset:2px; }
+.profile-modal { position:relative;width:min(440px,100%);max-height:min(90dvh,760px);overflow-y:auto;background:rgba(255,255,255,.97);border:1px solid rgba(226,232,222,.9);border-radius:18px;padding:28px;box-shadow:0 24px 80px rgba(25,43,31,.22); }
+.profile-modal-icon { width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#edf4ed;color:#507359;margin-bottom:18px; }
+.profile-modal h3 { font:700 23px Manrope,sans-serif;letter-spacing:-.7px;color:#2f4034;margin:7px 0 5px; }
+.profile-modal-intro { margin:0 0 18px;color:#858f84;font-size:12px;line-height:1.5; }
+.profile-field { display:grid;gap:7px;margin:12px 0;color:#657166;font-size:11px;font-weight:600; }
+.profile-field input { width:100%;min-height:44px;border:1px solid #e2e8df;border-radius:9px;background:#fff;padding:0 12px;color:#33443a;font-size:13px;outline:none; }
+.profile-field input:focus { border-color:#8eae91;box-shadow:0 0 0 3px #edf4eb; }
+.profile-session-note { padding:10px 12px;margin:16px 0 4px;border-radius:8px;background:#f5f7f2;color:#828b80;font-size:10px;line-height:1.5; }
+.profile-modal .modal-submit { min-height:44px;font-size:12px;margin-top:12px; }
+@media(max-width:850px) { .sidebar { height:100dvh; } }
+@media(max-width:480px) { .profile-backdrop { padding:12px;align-items:end; }.profile-modal { width:100%;max-height:calc(100dvh - 24px);padding:23px 19px calc(19px + env(safe-area-inset-bottom));border-radius:18px 18px 13px 13px; } }
