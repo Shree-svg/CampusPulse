@@ -1,6 +1,6 @@
 # CampusPulse demo (75 seconds)
 
-**0–8 seconds — Overview:** “Campus life is spread across announcements, calendars, and group chats. CampusPulse gives students one calm place to catch up and act.” Show the dashboard.
+**0–8 seconds — Overview:** “This VIT Chennai-inspired concept brings a student’s campus day into one calm place to catch up and act.” Point out the clear sample-data notice.
 
 **8–20 seconds — Classes:** Open **My classes**. Switch from today to this week. “The schedule and course progress make the day easier to plan.”
 
@@ -8,6 +8,6 @@
 
 **34–48 seconds — Community:** Open **Community**. Join a group and applaud a post. “It’s easy to find your people and see what campus groups are doing.”
 
-**48–57 seconds — Campus guide:** Open **Campus map** and select a location. “A quick guide helps students find a useful next stop.”
+**48–57 seconds — Campus guide:** Open **Campus map** and select Central Library or an Academic Block. “This stylized guide uses recognizable VIT Chennai landmarks; its positions are illustrative and it is not a navigation map.”
 
-**57–75 seconds — Close:** Return to **Overview**, mark the design brief complete, add a task, and briefly show the mobile layout. “CampusPulse brings the campus day together in one responsive place.” Mention that the demo uses sample data and that the deployed site runs on Amazon S3 and CloudFront.
+**57–75 seconds — Close:** Return to **Overview**, add a task, and briefly show the mobile layout. “CampusPulse explores how VIT Chennai campus life could feel in one responsive place.” State clearly that it is an independent prototype, not affiliated with VIT Chennai, and uses fictional schedules, events, groups, and map placements. Mention the static site runs on Amazon S3 and CloudFront.
