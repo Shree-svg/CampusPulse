@@ -78,6 +78,8 @@ function App() {
   const [classView, setClassView] = useState('Today')
   const [postDraft, setPostDraft] = useState('')
   const [selectedPlaceId, setSelectedPlaceId] = useState('library')
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [profile, setProfile] = useState({ name: 'Student preview', programme: 'Computer Science', year: 'Year 2' })
 
   const filteredEvents = useMemo(() => events.filter(event => {
     const matchesSearch = `${event.title} ${event.category} ${event.place}`.toLowerCase().includes(search.toLowerCase())
@@ -118,6 +120,11 @@ function App() {
     flash('Your post is up')
   }
   const toggleApplause = id => setPosts(items => items.map(post => post.id === id ? { ...post, applauded: !post.applauded } : post))
+  const saveProfile = event => {
+    event.preventDefault()
+    setProfileOpen(false)
+    flash('Demo profile updated for this session')
+  }
 
   const pageHeading = {
     Overview: ['A good day to make it count.', 'Your VIT Chennai day, brought together.'],
@@ -136,12 +143,12 @@ function App() {
       <nav className="side-nav" aria-label="Main navigation">{navItems.map(({ label, icon: Icon, badge }) => <button key={label} className={`nav-item ${active === label ? 'selected' : ''}`} aria-current={active === label ? 'page' : undefined} onClick={() => navigate(label)}><Icon size={17}/><span>{label}</span>{badge && <em>{badge}</em>}</button>)}</nav>
       <div className="side-label discover-label">DISCOVER</div>
       <nav className="side-nav" aria-label="More navigation"><button className={`nav-item ${active === 'Campus map' ? 'selected' : ''}`} onClick={() => navigate('Campus map')}><Compass size={17}/><span>Campus map</span></button><button className={`nav-item ${active === 'Help & support' ? 'selected' : ''}`} onClick={() => navigate('Help & support')}><CircleHelp size={17}/><span>Help & support</span></button></nav>
-      <div className="sidebar-bottom"><div className="week-card"><div className="week-top"><span>SAMPLE WEEK</span><span className="week-spark">✳</span></div><strong>Looking good!</strong><p>You’re right on track with your sample classes this week.</p><div className="week-progress"><i/></div><div className="week-foot"><span>4 of 5 classes</span><span>80%</span></div></div><button className="profile-row" onClick={() => flash('This is a sample student profile')}><div className="avatar avatar-me">VP</div><div><strong>Student preview</strong><span>VIT Chennai · sample profile</span></div><MoreHorizontal size={17} className="muted"/></button></div>
+      <div className="sidebar-bottom"><div className="week-card"><div className="week-top"><span>SAMPLE WEEK</span><span className="week-spark">✳</span></div><strong>Looking good!</strong><p>You’re right on track with your sample classes this week.</p><div className="week-progress"><i/></div><div className="week-foot"><span>4 of 5 classes</span><span>80%</span></div></div><button className="profile-row" onClick={() => setProfileOpen(true)} aria-label="View and edit student profile"><div className="avatar avatar-me">VP</div><div><strong>{profile.name}</strong><span>{profile.programme} · {profile.year}</span></div><MoreHorizontal size={17} className="muted"/></button></div>
     </aside>
     {mobileOpen && <button className="scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
 
     <main className="main-content">
-      <header className="topbar"><button className="icon-button menu-trigger" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={19}/></button><div className="breadcrumb">Your space <span>/</span> <strong>{active}</strong></div><div className="top-actions"><label className="search-box"><Search size={16}/><input aria-label="Search campus events" value={search} onChange={event => setSearch(event.target.value)} placeholder={active === 'Campus events' ? 'Search events...' : 'Search anything...'}/><kbd>⌘ K</kbd></label><button className="icon-button notification" aria-label="Notifications" onClick={() => flash('You’re all caught up!')}><Bell size={18}/><i/></button><div className="avatar avatar-top">VP</div></div></header>
+      <header className="topbar"><button className="icon-button menu-trigger" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={19}/></button><div className="breadcrumb">Your space <span>/</span> <strong>{active}</strong></div><div className="top-actions"><label className="search-box"><Search size={16}/><input aria-label="Search campus events" value={search} onChange={event => setSearch(event.target.value)} placeholder={active === 'Campus events' ? 'Search events...' : 'Search anything...'}/><kbd>⌘ K</kbd></label><button className="icon-button notification" aria-label="Notifications" onClick={() => flash('You’re all caught up!')}><Bell size={18}/><i/></button><button className="avatar avatar-top profile-launch" onClick={() => setProfileOpen(true)} aria-label="View student profile">VP</button></div></header>
 
       <div className="page-wrap">
         <div className="demo-notice"><span>VIT CHENNAI CAMPUS EDITION</span><b>Illustrative demo — schedules, events, groups and map details are not official VIT data.</b></div>
@@ -157,6 +164,7 @@ function App() {
     </main>
 
     {showAdd && <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setShowAdd(false) }}><form className="task-modal" onSubmit={addTask}><button type="button" className="modal-close icon-button" onClick={() => setShowAdd(false)} aria-label="Close"><X size={18}/></button><div className="section-kicker">CLEAR YOUR HEAD</div><h3>Add a task</h3><p>One small step is still a step.</p><input autoFocus value={newTask} onChange={event => setNewTask(event.target.value)} placeholder="What’s on your mind?"/><button className="modal-submit" type="submit">Add to my list <ArrowRight size={15}/></button></form></div>}
+    {profileOpen && <div className="modal-backdrop profile-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setProfileOpen(false) }}><form className="profile-modal" onSubmit={saveProfile} aria-labelledby="profile-title"><button type="button" className="modal-close icon-button" onClick={() => setProfileOpen(false)} aria-label="Close profile"><X size={18}/></button><div className="profile-modal-icon"><GraduationCap size={21}/></div><div className="section-kicker">VIT CHENNAI · DEMO PROFILE</div><h3 id="profile-title">Student profile</h3><p className="profile-modal-intro">Edit the sample details shown in your CampusPulse workspace.</p><label className="profile-field">Display name<input value={profile.name} onChange={event => setProfile({ ...profile, name: event.target.value })} maxLength={48}/></label><label className="profile-field">Programme<input value={profile.programme} onChange={event => setProfile({ ...profile, programme: event.target.value })} maxLength={64}/></label><label className="profile-field">Year<input value={profile.year} onChange={event => setProfile({ ...profile, year: event.target.value })} maxLength={24}/></label><p className="profile-session-note">Demo only: changes stay in this page session and are not sent to VIT Chennai.</p><button className="modal-submit" type="submit">Save profile <Check size={15}/></button></form></div>}
     {toast && <div className="toast" role="status"><span><Check size={14}/></span>{toast}</div>}
   </div>
 }
