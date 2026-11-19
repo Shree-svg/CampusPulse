@@ -29,6 +29,10 @@ CampusPulse brings common campus routines into one VIT Chennai-inspired concept 
 
 **Demo:** [d3qbzkh3pr4zj4.cloudfront.net](https://d3qbzkh3pr4zj4.cloudfront.net)
 
+## Promo video
+
+A narrated 75-second promo is included in two formats: landscape (16:9) and portrait (9:16). The Remotion source, narration script, and render steps are in [promo-video](promo-video/README.md). Generated MP4 files are in promo-video/out/ and kept out of Git history.
+
 ## Built with
 
 | Layer | Technology |
@@ -105,6 +109,7 @@ src/                 React application and styles
 infrastructure/      AWS CloudFormation template
 scripts/             AWS deployment helper
 docs/                Product brief, architecture, and demo script
+promo-video/         Remotion promo video source and narration
 ```
 
 ## Next steps
