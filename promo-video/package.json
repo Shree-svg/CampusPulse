@@ -1,0 +1,17 @@
+{
+  "name": "campuspulse-promo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render:landscape": "remotion render src/index.jsx Promo-Landscape out/campuspulse-promo-landscape.mp4",
+    "render:portrait": "remotion render src/index.jsx Promo-Portrait out/campuspulse-promo-portrait.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.409",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.409"
+  }
+}
