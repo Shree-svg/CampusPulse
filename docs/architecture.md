@@ -2,7 +2,7 @@
 
 ## MVP now
 
-A static React/Vite application renders seeded campus data in the browser. The main views are Overview, My classes, Campus events, Community, Campus map, and Help & support. RSVP, group membership, community posts, applauses, and task updates demonstrate the core interactions. State is local to the current page session; no real student data, credentials, analytics, or network API calls are required.
+A static React/Vite application renders seeded VIT Chennai-inspired demo content in the browser. The main views are Overview, My classes, Campus events, Community, Campus map, and Help & support. Landmark names are drawn from VIT Chennai public campus information, while schedules, faculty, events, groups, post authors, activity, and map placement are fictional illustrations. CampusPulse is an independent project and is not affiliated with VIT Chennai. RSVP, group membership, community posts, applause, and task updates demonstrate the core interactions. State is local to the current page session; no real student data, credentials, analytics, or network API calls are required.
 
 ## Public HTTPS AWS demo
 
