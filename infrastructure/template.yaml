@@ -44,6 +44,7 @@ Resources:
               OriginAccessIdentity: ''
             OriginAccessControlId: !GetAtt CampusPulseOriginAccessControl.Id
         DefaultCacheBehavior:
+          ResponseHeadersPolicyId: !Ref CampusPulseSecurityHeaders
           TargetOriginId: CampusPulseS3Origin
           ViewerProtocolPolicy: redirect-to-https
           AllowedMethods: [GET, HEAD, OPTIONS]
@@ -65,6 +66,34 @@ Resources:
         ViewerCertificate:
           CloudFrontDefaultCertificate: true
         IPV6Enabled: true
+
+  # Security headers on every response (CSP allows only self + Google Fonts,
+  # which the stylesheet imports; no third-party scripts exist in the app).
+  CampusPulseSecurityHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: campuspulse-security-headers
+        SecurityHeadersConfig:
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: true
+            Override: true
+          XSSProtection:
+            ModeBlock: true
+            Protection: true
+            Override: true
 
   CampusPulseBucketPolicy:
     Type: AWS::S3::BucketPolicy
